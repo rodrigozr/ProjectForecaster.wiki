@@ -60,6 +60,17 @@ This process is sometimes called "work break-down structure" (WBS), "taskfying",
 you name it doesn't really matter, as long as you are able to do it and get to a number of tasks for
 the whole project.
 
+Sometimes, you may be in doubt about the total number of tasks cause there are project risks which need
+further investigation. I.e.: I'm not certain if we will need to upgrade the database or not. On this kind
+of scenario, you can add all those risks to the simulation, in the **Risks** section. Each risk has the
+following data:
+* **Likelihood**: The estimated probability (in percentage) of that risk manifesting. It may be quite hard to estimate
+  this probability, but as a general rule of thumb you can use `25%` for unlikely events, `50%` for "somewhat likely", 
+  and `75%` for "highly likely".
+* **Low impact**: The minimum number of tasks that you will need to add to your project if the risk manifests to be true.
+* **High impact**: The maximum number of tasks that you will need to add to your project if the risk manifests to be true.
+* **Description**: Description of the risk
+
 ### Collect data for at least 7 weeks
 
 * **For each project task completed**: Write down the start date and end date. You MUST NOT include here anything
