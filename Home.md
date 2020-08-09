@@ -33,6 +33,92 @@ In order to build a probability distribution for those uncertainties, the follow
 * Historical task lead times
 * Historical project's split rate
 
+## How do I use this tool?
+
+To use this tool, there are only two things that you need to do:
+1. Break your projects into tasks
+1. Collect data for at least 7 weeks
+1. Run the simulation
+
+### Break your projects into tasks
+
+If you are delivering projects, this is something that you probably already do today, right?
+You should be breaking down your projects into smaller tasks of some sort.
+
+For using a Monte Carlo simulation, it doesn't matter what kind of tasks you are using, nor your
+project management methodology. You can break down in user-stories, technical tasks, or anything
+else that makes sense to you. The only restriction is that those tasks should not be "absurdly"
+different in sizes. As a general rule of thumb, differences in size of up to 500% are perfectly
+acceptable, but you should avoid having super-simple tasks mixed together in the same bucket with
+highly-complex ones. For example, having tasks that takes a few minutes or a couple of hours along
+with tasks that takes several weeks will make your forecasts unreliable.
+
+This process is sometimes called "work break-down structure" (WBS), "taskfying", among others. How
+you name it doesn't really matter, as long as you are able to do it and get to a number of tasks for
+the whole project.
+
+### Collect data for at least 7 weeks
+
+* **For each project task completed**: Write down the start date and end date. You MUST NOT include here anything
+  else not related to project tasks. I.e.: Ignore any bug-fix, general requests, tech debt, etc. This is
+  very important because all this interference will be computed in the forecast model by impacting your
+  actual productivity. (This data will be used to calculate the weekly throughput and task cycle times).
+* **For each project completed**: Write down the number of tasks that you had planned in the beginning of the
+  project, and the actual total number of tasks implemented by the time you complete the project. These two numbers
+  will differ very often for multiple reasons, such as: Finding out that a task was too big and splitting it in two,
+  finding additional unplanned mandatory scope, etc. This information is use to calculate the project's **"split rate"**.
+  The split rate is calculated by a simple formula: `actual tasks quantity` divided by `planned tasks quantity`. For
+  example, as split rate of `1.2` means that the project ended up having `20%` more tasks than originally planned.
+
+With the data above, and a simple excel file, you can easily calculate the following, which be used by the tool:
+* **Weekly throughput:** Total number of tasks completed per week. You can for example use excel's `WEEKNUM(completed date)`
+  formula to get the week number for each task, then create a pivot table to get the weekly throughput.
+* **Cycle times:** This is how long each individual task took to complete, in **calendar days**. This is calculated
+  as `end date - start date`.
+* **Split rates:** This is calculated for each completed project with a simple formula: `actual tasks quantity`
+  divided by `planned tasks quantity`. For example, as split rate of `1.2` means that the project ended up having
+  `20%` more tasks than originally planned.
+
+The more data you collect, the better, but old and stale data may end up hurting your forecast. The recommended is to
+have a minimum of 7 weeks and a maximum of 24 weeks of historical data (except for the project split rates - it is fine
+to have up to one year of split rates collected).
+
+### Run the simulation
+
+Once you have the number of tasks, and the historical data, you just need to input the data and run the simulation. Here
+is a brief explanation of each field in the simulation data:
+
+* **Project name**: This is just an optional name for the project you are simulating. This is useful because
+  Project Forecaster allows sharing a link of your simulation data, so when you open a link to a simulation you
+  had saved, you will know for which project that was.
+* **Team size**: Total number of individual contributors on this team (or service). It is crucial that
+  this represents the number of individual contributors which generated the weekly throughput samples you collected.
+  You MUST NOT adjust this number to account for vacations, sick leaves, and other similar temporary leaves. However,
+  if the team size changes permanently, this number should represent the number of contributors which produced the
+  **majority of the data points collected**. Notice that big team changes (such as major re-orgs, doubling the team
+  size for a new project, etc), should be considered as a "new system", so data collected from the previous system
+  will very likely not be valid for this "new system". On these cases you may need to start from scratch by collecting
+  at least 7 weeks of data.
+* **Minimum contributors**: Minimum number of individual contributors who will start working in the project.
+  This is used to model the project's S-curve to forecast the project duration in calendar weeks.
+  This field is optional: If you only want to forecast the project effort, this is not necessary, so you can leave it empty.
+* **Maximum contributors**: Maximum number of individual contributors who can work in the project (maximum parallelism).
+  This is used to model the project's S-curve to forecast the project duration in calendar weeks.
+  This field is optional: If you only want to forecast the project effort, this is not necessary, so you can leave it empty.
+* **Number of tasks**: Number of tasks planned for this project. Notice that tasks should be within a reasonable range of size
+  (up to 500% difference in sizes is perfectly fine). It doesn't matter how you are breaking down your projects, as long as
+  tasks sizes are within this range. This could be user stories, or any other granular level that makes sense to you.
+* **Number of simulations**: Number of simulations to execute. The recommended values are: `Minimum 10K`, `Default: 100K`, `Max: 10MM`.
+  The more simulations you run, more accurate are the forecasts, but the longer they will take. For large projects, with large
+  number of tasks, and many collected data-points, it may unfeasible to run with higher values. If you put this value too high,
+  your browser may appear to hang for a while during the simulations.
+* **"S-Curve" size**: Size of the S-Curve (a.k.a "Z-Curve") in the beginning and end of the project. Empirical evidence
+  demonstrates that most projects have lower productivity in the first 20% and last 20% of the project. `Minimum: 0%`,
+  `Default: 20%`, `Max: 50%`. If you don't want to simulate an S-curve, set this to `0%`.
+* **Confidence level**: Level of confidence to report in the results. This is used in the "Forecast summary" as well as in the
+  charts to draw the percentile lines. `Minimum: 1%`, `Default: 85%`, `Max: 99%`.
+* **Start date**: Optional planned start date for this project. Set this if you want to calculate a planned end date.
+
 ## Screen shots
 ![summary](summary.png)
 ![charts](charts.png)
