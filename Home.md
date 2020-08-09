@@ -33,3 +33,6 @@ In order to build a probability distribution for those uncertainties, the follow
 * Historical task lead times
 * Historical project's split rate
 
+## Screen shots
+![summary](summary.png)
+![charts](charts.png)
