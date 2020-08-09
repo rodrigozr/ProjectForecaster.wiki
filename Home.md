@@ -19,7 +19,7 @@ The technique is used by professionals in such widely disparate fields as financ
 
 A Monte Carlo simulation builds models of possible results by substituting a range of values — a probability distribution — for any factor that has inherent uncertainty. It then calculates results over and over, each time using a different set of random values from the probability functions. At the end, the frequency of occurrences is evaluated to determine the probabilities.
 
-## How does it work for project effort and duration forecasts?
+### How does it work for project effort and duration forecasts?
 The Monte Carlo simulation model for a project is based on the following uncertainties:
 * How many tasks will be executed throughout the project?
 * How many tasks will be completed every week, until the project is completed?
