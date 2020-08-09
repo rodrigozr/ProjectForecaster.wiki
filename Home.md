@@ -139,10 +139,6 @@ The charts can also give you a good idea of what is happening "under the hoods" 
 * **Effort scatterplot**: Plots the simulated effort for the first 500 simulations. Each individual dot in the chart is the result
   of a simulation, and they appear in the same order that they happened.
 
-## Screen shots
-![summary](summary.png)
-![charts](charts.png)
-
 ## Frequently asked questions
 
 ### Is my project data safe?
@@ -152,3 +148,7 @@ You data is 100% safe because it **never leaves your browser**! Project Forecast
 ### I still don't trust you! Can I run my own copy of Project Forecaster?
 
 Absolutely! This tool is a "static website", and it doesn't even need any hosting. Just [download the source-code](https://github.com/rodrigozr/ProjectForecaster/archive/master.zip), extract it and open `index.html` in your browser - it is that simple!
+
+## Screen shots
+![summary](summary.png)
+![charts](charts.png)
