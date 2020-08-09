@@ -35,10 +35,13 @@ In order to build a probability distribution for those uncertainties, the follow
 
 ## How do I use this tool?
 
-To use this tool, there are only two things that you need to do:
+To use this tool, you need to:
 1. Break your projects into tasks
 1. Collect data for at least 7 weeks
 1. Run the simulation
+1. Understand the results
+
+The sections below explains each of those steps in more details:
 
 ### Break your projects into tasks
 
@@ -118,6 +121,23 @@ is a brief explanation of each field in the simulation data:
 * **Confidence level**: Level of confidence to report in the results. This is used in the "Forecast summary" as well as in the
   charts to draw the percentile lines. `Minimum: 1%`, `Default: 85%`, `Max: 99%`.
 * **Start date**: Optional planned start date for this project. Set this if you want to calculate a planned end date.
+
+### Understand the results
+
+**Project Forecaster** will tell you the probability of "maximum effort and duration" for several confidence levels.
+
+This means that, if you configure a confidence level of `85%`, and the **Forecast summary** says something like `Effort: 148 person-weeks` and `Duration: 45 calendar weeks`, it means that this project will take "148 person-weeks or less" and it can be delivered in "45 calendar weeks or less", with 85% of confidence.
+
+This means that, **you decide how much risk you are willing to take** when committing to project deadlines. For critical projects, with a large cost of delay, you may decide to go all the way up to `95% of confidence`, while less critical projects, with a low cost of delay, you may decide to use something closer to `70% of confidence`. Going lower than that probably does not make sense, as it would mean that you have like 50% of chance of not delivering the project on time.
+
+Keep in mind that the two extremes (`0% confidence` and `100% confidence`) will typically be **way off** when compared to all other probabilities, because they represent unreal scenarios where "everything will go absolutely wrong" or "everything will go perfectly" during the whole project execution.
+
+The charts can also give you a good idea of what is happening "under the hoods" during the simulations:
+* **Duration histogram**: Plots how frequently each possible "duration in calendar weeks" occurred after completing all simulations.
+* **First 100 burn downs**: Plots the burn-down chart for the first 100 simulations (plotting more than that would make the
+  chart very hard to understand).
+* **Effort scatterplot**: Plots the simulated effort for the first 500 simulations. Each individual dot in the chart is the result
+  of a simulation, and they appear in the same order that they happened.
 
 ## Screen shots
 ![summary](summary.png)
