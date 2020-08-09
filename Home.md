@@ -142,3 +142,13 @@ The charts can also give you a good idea of what is happening "under the hoods" 
 ## Screen shots
 ![summary](summary.png)
 ![charts](charts.png)
+
+## Frequently asked questions
+
+### Is my project data safe?
+
+You data is 100% safe because it **never leaves your browser**! Project Forecaster works completely offline after the webpage was loaded. When you share a link to your forecast, all the simulation data is encoded and stored in the URL itself, so no data is ever stored nor transmitted online (this also explains why the links are so long).
+
+### I still don't trust you! Can I run my own copy of Project Forecaster?
+
+Absolutely! This tool is a "static website", and it doesn't even need any hosting. Just [download the source-code](https://github.com/rodrigozr/ProjectForecaster/archive/master.zip), extract it and open `index.html` in your browser - it is that simple!
