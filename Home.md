@@ -8,6 +8,8 @@ size differences. Differences of up to 500% in task sizes are perfectly fine, bu
 highly-accurate results if some tasks take 15 minutes while others take 45 days (unless they are evenly
 spread)
 
+Public-facing URL: https://rodrigozr.github.io/ProjectForecaster/
+
 ## What is a Monte Carlo simulation?
 Monte Carlo Simulation is a computerized mathematical technique to tell:
 * All of the possible events that could or will happen
