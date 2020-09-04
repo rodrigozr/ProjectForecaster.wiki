@@ -118,9 +118,10 @@ is a brief explanation of each field in the simulation data:
 * **Minimum contributors**: Minimum number of individual contributors who will start working in the project.
   This is used to model the project's S-curve to forecast the project duration in calendar weeks.
   This field is optional: If you only want to forecast the project effort, this is not necessary, so you can leave it empty.
-* **Maximum contributors**: Maximum number of individual contributors who can work in the project (maximum parallelism).
+* **Maximum contributors**: Maximum number of individual contributors who can work in the project (maximum parallelism within the project).
   This is used to model the project's S-curve to forecast the project duration in calendar weeks.
   This field is optional: If you only want to forecast the project effort, this is not necessary, so you can leave it empty.
+  Notice that if your team will work on multiple projects in parallel, this number will be lower than **Team size**.
 * **Number of tasks**: Number of tasks planned for this project. Notice that tasks should be within a reasonable range of sizes
   (up to 500% difference in sizes is perfectly fine). It doesn't matter how you are breaking down your projects, as long as
   task sizes are within this range. This could be user stories or any other granular level that makes sense to you.
