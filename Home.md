@@ -122,7 +122,7 @@ is a brief explanation of each field in the simulation data:
   This is used to model the project's S-curve to forecast the project duration in calendar weeks.
   This field is optional: If you only want to forecast the project effort, this is not necessary, so you can leave it empty.
   Notice that if your team will work on multiple projects in parallel, this number will be lower than **Team size**.
-* **Number of tasks**: Number of tasks planned for this project. Notice that tasks should be within a reasonable range of sizes
+* **Planned number of tasks**: Number of tasks that you planned for this project. Notice that tasks should be within a reasonable range of sizes
   (up to 500% difference in sizes is perfectly fine). It doesn't matter how you are breaking down your projects, as long as
   task sizes are within this range. This could be user stories or any other granular level that makes sense to you.
 * **Number of simulations**: Number of simulations to execute. The recommended values are: `Minimum 10K`, `Default: 100K`, `Max: 10MM`.
@@ -135,6 +135,14 @@ is a brief explanation of each field in the simulation data:
 * **Confidence level**: Level of confidence to report in the results. This is used in the "Forecast summary" as well as in the
   charts to draw the percentile lines. `Minimum: 1%`, `Default: 85%`, `Max: 99%`.
 * **Start date**: Optional planned start date for this project. Set this if you want to calculate a planned end date.
+
+### Forecasting an in-progress project
+You can also use Project Forecaster to simulate the "remaining" work of a project that is in-flight. For that, just click on the "In-progress project tracking" section to expand it, then fill the following fields:
+* **Current date**: Date that you are running the simulation.
+* ** Completed tasks**: Number of tasks that you completed in the project so far.
+* ** Remaining tasks**: Number of tasks that are still remaining to be delivered.
+
+When you do that, the system will calculate the "Actual number of tasks" and "Actual split rate" automatically, and the simulation will be  fine-tuned for in-flight projects.
 
 ### Understand the results
 
